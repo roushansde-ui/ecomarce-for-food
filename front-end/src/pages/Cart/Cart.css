@@ -1,0 +1,176 @@
+/* Main Cart Container */
+.cart {
+  max-width: 1000px;
+  margin: 50px auto;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+}
+
+/* ==========================================
+   1. CART ITEMS GRID STYLING
+   ========================================== */
+.cart-items-titles, 
+.cart-items-items {
+  display: grid;
+  /* Splits the row into 6 columns to align everything perfectly */
+  grid-template-columns: 1fr 1.5fr 1fr 1fr 1fr 0.5fr;
+  align-items: center;
+  text-align: center;
+  font-size: 14px;
+  color: #555;
+}
+
+.cart-items-titles {
+  font-weight: 600;
+  color: #222;
+  border-bottom: 2px solid #eaeaea;
+  padding-bottom: 10px;
+}
+
+.cart-items-items {
+  margin: 15px 0;
+  padding: 10px 0;
+  background-color: #fff;
+  border-radius: 6px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.cart-items-items img {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  margin: 0 auto;
+  border-radius: 4px;
+}
+
+hr {
+  height: 1px;
+  background-color: #e2e2e2;
+  border: none;
+}
+
+/* Interactive Close/Remove Button */
+.cart-items-items p:last-child {
+  color: #ff4d4f;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.cart-items-items p:last-child:hover {
+  color: #ff1619;
+  transform: scale(1.2);
+}
+
+/* ==========================================
+   2. BOTTOM LAYOUT (TOTALS & PROMOCODE)
+   ========================================== */
+.cart-buttom {
+  margin-top: 80px;
+  display: flex;
+  justify-content: space-between;
+  gap: max(12vw, 20px);
+}
+
+/* Cart Totals Panel */
+.cart-total {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.cart-total h2 {
+  font-size: 24px;
+  color: #222;
+}
+
+.cart-total-details {
+  display: flex;
+  justify-content: space-between;
+  color: #555;
+  padding: 10px 0;
+}
+
+.cart-total hr {
+  margin: 5px 0;
+}
+
+.cart-total button {
+  border: none;
+  color: white;
+  background-color: tomato;
+  width: max(15vw, 200px);
+  padding: 12px 0px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.2s ease;
+}
+
+.cart-total button:hover {
+  background-color: #e2442b;
+}
+
+/* Promocode Input Panel */
+.cart-promocode {
+  flex: 1;
+}
+
+.cart-promocode p {
+  color: #555;
+}
+
+.cart-promocode-input {
+  margin-top: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #eaeaea;
+  border-radius: 4px;
+}
+
+.cart-promocode-input input {
+  background: transparent;
+  border: none;
+  outline: none;
+  padding-left: 15px;
+  width: 100%;
+  height: 40px;
+}
+
+.cart-promocode-input button {
+  width: max(10vw, 150px);
+  padding: 12px 0px;
+  background-color: black;
+  border: none;
+  color: white;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* ==========================================
+   3. RESPONSIVE DESIGN FOR MOBILE SCREENS
+   ========================================== */
+@media (max-width: 768px) {
+  .cart-items-titles, 
+  .cart-items-items {
+    font-size: 12px;
+    grid-template-columns: 1fr 1fr 1fr 0.8fr 0.8fr 0.4fr;
+  }
+  
+  .cart-items-items img {
+    width: 45px;
+    height: 45px;
+  }
+
+  .cart-buttom {
+    flex-direction: column-reverse;
+    gap: 40px;
+    margin-top: 40px;
+  }
+
+  .cart-total button {
+    width: 100%;
+  }
+}
