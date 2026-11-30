@@ -2,6 +2,6 @@
 import react from '@vitejs/plugin-react'
 
 export default defineConfig({
-base: '/ecomarce-for-food/',
-plugins: [react()],
+  base: process.env.VITE_BASE_PATH || '/ecomarcefood2.0/',
+  plugins: [react()],
 })
